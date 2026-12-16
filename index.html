@@ -48,7 +48,6 @@ button{font:inherit;color:inherit}
 /* ---------- type helpers ---------- */
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:800 .74rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--rasp)}
 .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:inset -2px -2px 0 rgba(255,255,255,.25)}
-.h-xl{font-size:clamp(3rem,7.2vw,6.4rem)}
 .h-lg{font-size:clamp(2.3rem,4.6vw,3.9rem)}
 .accent{color:var(--rasp)}
 .muted{color:var(--ink-2)}
@@ -71,20 +70,8 @@ button{font:inherit;color:inherit}
 .ill svg [stroke]:not(.nv):not(.thin){stroke-width:var(--lw)}
 .ill svg .thin{stroke-width:calc(var(--lw) * .7)}
 
-/* ---------- header ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:padding .4s var(--ease)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 10px 10px 18px;border-radius:999px;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
-.nav.scrolled{padding:10px 0}
-.nav.scrolled .wrap{background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:var(--shadow-s)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:44px;height:44px}
+/* ---------- wordmark (traced lettering, recoloured via currentColor) ---------- */
 .wm{display:block;background:currentColor;-webkit-mask:url(assets/patea-wordmark.svg) center/contain no-repeat;mask:url(assets/patea-wordmark.svg) center/contain no-repeat;aspect-ratio:266/50}
-.brand .wm{width:122px}
-.links{display:flex;gap:6px;list-style:none}
-.links a{display:block;text-decoration:none;font:800 .96rem/1 var(--body);padding:12px 16px;border-radius:999px;transition:background .25s}
-.links a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.nav .btn{padding:6px 6px 6px 20px;font-size:.95rem}
-.nav .btn .arr{width:34px;height:34px}
 
 /* ---------- panels ---------- */
 .panel{position:relative;margin:0 14px;border-radius:var(--r-panel);overflow:hidden}
@@ -95,28 +82,30 @@ section{position:relative}
 .split-head p{color:var(--ink-2);max-width:42ch;justify-self:end;font-size:1.08rem}
 
 /* ---------- hero ---------- */
-.hero{background:var(--grad);margin-top:14px;min-height:calc(100vh - 28px);display:flex;align-items:center;padding:140px 0 90px}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 78% 45%,color-mix(in srgb,var(--card) 65%,transparent),transparent 70%),radial-gradient(40% 40% at 8% 100%,color-mix(in srgb,var(--bg) 80%,transparent),transparent 70%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero{background:var(--grad);margin-top:14px;min-height:calc(100vh - 28px);display:flex;align-items:center;padding:clamp(28px,4vh,44px) 0 clamp(32px,5vh,48px);text-align:center}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 45% at 50% 34%,color-mix(in srgb,var(--card) 70%,transparent),transparent 70%),radial-gradient(40% 40% at 8% 100%,color-mix(in srgb,var(--bg) 80%,transparent),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 .86rem/1 var(--body);background:color-mix(in srgb,var(--card) 75%,transparent);backdrop-filter:blur(6px);padding:7px 16px 7px 7px;border-radius:999px;box-shadow:var(--shadow-s);transition:transform .3s var(--ease)}
 .chip:hover{transform:translateY(-2px)}
 .chip b{font:900 .68rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--rasp);color:var(--card);padding:6px 10px;border-radius:999px}
-.hero h1{margin:28px 0 24px}
-.hero .lead{font-size:1.2rem;max-width:36ch;color:var(--ink-2)}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:36px 0 40px}
-.meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:700;font-size:.95rem}
+/* logo lockup: pup above the name, like PATEA's own logo */
+.stage{position:relative;height:clamp(200px,34vh,360px);aspect-ratio:640/380;max-width:100%;margin:22px 0 4px}
+.stage .pup{position:absolute;left:50%;top:0;height:100%;width:auto;translate:-50% 0;filter:drop-shadow(0 18px 22px rgba(90,42,51,.18))}
+.brandmark{margin:0;line-height:0;width:min(780px,90vw,88vh)}
+.brandmark .wm{width:100%;color:var(--ink);filter:drop-shadow(0 6px 0 color-mix(in srgb,var(--card) 70%,transparent))}
+.hero .lead{font-size:1.12rem;max-width:46ch;color:var(--ink-2);margin-top:18px}
+.hero .lead b{color:var(--rasp);font-weight:800}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 22px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font-weight:700;font-size:.95rem}
 .meta span{display:inline-flex;align-items:center;gap:9px}
 .dot{width:9px;height:9px;border-radius:50%;background:#6f9e5e;box-shadow:0 0 0 4px rgba(111,158,94,.2)}
 .dot.shut{background:var(--rasp);box-shadow:0 0 0 4px rgba(207,77,101,.18)}
 .meta svg{width:16px;height:16px;opacity:.7}
-
-.stage{position:relative;aspect-ratio:1;width:min(560px,100%);justify-self:center}
-.stage .pup{position:absolute;left:17%;top:9%;width:66%;filter:drop-shadow(0 18px 22px rgba(90,42,51,.18))}
 .floater{position:absolute;will-change:transform;transition:transform .9s var(--ease)}
 .floater .ill{--lw:3px;filter:drop-shadow(0 12px 14px rgba(90,42,51,.15))}
-.f1{left:-2%;top:12%;width:21%;rotate:-12deg}
-.f2{right:-1%;top:4%;width:17%;rotate:10deg}
-.f3{right:2%;bottom:6%;width:22%;rotate:8deg}
+.f1{left:4%;top:20%;width:13%;rotate:-12deg}
+.f2{right:7%;top:0;width:11%;rotate:10deg}
+.f3{right:1%;bottom:2%;width:14%;rotate:8deg}
 .bead{position:absolute;border-radius:50%;background:var(--ink);box-shadow:inset -3px -3px 0 rgba(255,255,255,.18)}
 .bob{animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -12px}}
@@ -277,10 +266,7 @@ footer{background:var(--deep);color:var(--card);margin:14px;border-radius:var(--
 
 /* ---------- responsive ---------- */
 @media(max-width:1000px){
-  .links{display:none}
   .hero .wrap,.builder .wrap,.story .wrap,.visit-grid{grid-template-columns:1fr}
-  .hero{text-align:left;padding-top:120px}
-  .stage{width:min(440px,100%)}
   .split-head{grid-template-columns:1fr}.split-head p{justify-self:start}
   .favs{grid-template-columns:1fr 1fr}
   .fav:last-child:nth-child(odd){grid-column:1/-1}
@@ -301,50 +287,43 @@ footer{background:var(--deep);color:var(--card);margin:14px;border-radius:var(--
   .value{grid-template-columns:56px 1fr;gap:16px;padding:18px}.value .ico{width:56px;height:56px;border-radius:16px}.value .ico .ill{width:34px}
   .fav .row{flex-wrap:wrap;row-gap:6px}
   .tile h4{font-size:1.05rem}
-  .f1{left:2%}.f2{right:3%}.f3{right:4%}
+  .stage{height:auto;width:100%;aspect-ratio:10/7}
+  .chip{white-space:nowrap}
+  .f1{left:0}.f2{right:2%}.f3{right:0}
   .cupstage .beam{left:0}.cupstage .floor{left:-8%}.cupstage #mycup{left:8%}
   .ticket{min-width:0;width:44%;right:2%;bottom:12%;font-size:.68rem;padding:12px 12px 18px}
   .foot{grid-template-columns:1fr}
-  .brand .wm{display:none}
 }
+@media(max-width:380px){.chip{font-size:.74rem;gap:7px;padding-right:12px}.chip b{padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#top" aria-label="PATEA 茶派 home"><img src="assets/patea-mark.svg" alt=""><span class="wm" role="img" aria-label="PATEA 茶派"></span></a>
-  <ul class="links">
-    <li><a href="#menu">Menu</a></li><li><a href="#build">Build a cup</a></li><li><a href="#story">Our story</a></li><li><a href="#visit">Visit</a></li>
-  </ul>
-  <a class="btn" href="https://www.ubereats.com/au/store/patea/3i-oo0DxXHaT3r5-v-bVOg" target="_blank" rel="noopener">Order now<span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-</div></header>
 
 <main id="top">
 <!-- ===== HERO ===== -->
 <section class="panel hero" id="hero">
   <div class="wrap">
-    <div>
-      <a class="chip r" href="#holidays"><b>Holidays</b>Christmas &amp; New Year trading hours</a>
-      <h1 class="h-xl r d1">Little cups<br>of <span class="accent">happy</span>.</h1>
-      <p class="lead r d2">Fresh-brewed milk teas, real-fruit teas and chewy pearls, shaken to order at City Square, Coffs Harbour.</p>
-      <div class="ctas r d3">
-        <a class="btn" href="#menu">See the menu<span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-        <a class="btn ghost" href="#build">Build your own cup</a>
-      </div>
-      <div class="meta r d3">
-        <span><i class="dot" id="hero-dot"></i><span id="hero-status">Checking hours…</span></span>
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Shop 64, City Square</span>
-      </div>
-    </div>
+    <a class="chip r" href="#holidays"><b>Holidays</b>Christmas &amp; New Year hours</a>
     <div class="stage r d1" id="stage">
       <img class="pup" src="assets/patea-mark.svg" alt="PATEA's French bulldog mascot holding a bubble tea">
       <div class="floater f1" data-depth="18"><span class="ill bob" data-cup="guava"></span></div>
       <div class="floater f2" data-depth="-14"><span class="ill bob" style="animation-delay:-2s" data-cup="milk"></span></div>
       <div class="floater f3" data-depth="24"><span class="ill bob" style="animation-delay:-4s" data-cup="berry"></span></div>
-      <span class="bead floater" data-depth="30" style="width:22px;height:22px;left:18%;bottom:8%"></span>
-      <span class="bead floater" data-depth="-20" style="width:14px;height:14px;left:6%;bottom:28%"></span>
-      <span class="bead floater" data-depth="12" style="width:16px;height:16px;right:16%;top:24%"></span>
+      <span class="bead floater" data-depth="30" style="width:20px;height:20px;left:20%;bottom:6%"></span>
+      <span class="bead floater" data-depth="-20" style="width:13px;height:13px;left:9%;bottom:30%"></span>
+      <span class="bead floater" data-depth="12" style="width:15px;height:15px;right:20%;top:30%"></span>
+    </div>
+    <h1 class="brandmark r d1"><span class="wm" role="img" aria-label="PATEA 茶派"></span></h1>
+    <p class="lead r d2"><b>Little cups of happy.</b> Fresh-brewed milk teas, real-fruit teas and chewy pearls, shaken to order at City Square, Coffs Harbour.</p>
+    <div class="ctas r d3">
+      <a class="btn" href="https://www.ubereats.com/au/store/patea/3i-oo0DxXHaT3r5-v-bVOg" target="_blank" rel="noopener">Order now<span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="btn ghost" href="#menu">See the menu</a>
+    </div>
+    <div class="meta r d3">
+      <span><i class="dot" id="hero-dot"></i><span id="hero-status">Checking hours…</span></span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Shop 64, City Square</span>
     </div>
   </div>
 </section>
@@ -620,7 +599,6 @@ document.getElementById('xmas-body').innerHTML=XMAS.length
 document.getElementById('yr').textContent=now.getFullYear();
 
 /* ===== header + motion ===== */
-const nav=document.getElementById('nav');const onScroll=()=>nav.classList.toggle('scrolled',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll('.r').forEach(x=>io.observe(x));
 const stage=document.getElementById('stage'),hero=document.getElementById('hero');
